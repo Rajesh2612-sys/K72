@@ -26,12 +26,18 @@ jobs:
         run: npm run lint --if-present
 
       - name: Run tests
-        run: npm test -- --watchAll=false
-        env:
-          CI: true
+        run: npm test
 
       - name: Build
         run: npm run build
+      
+      - name: Run tests
+        run: npm test -- --run
+        env:
+          CI: true
+      - run: npm test
+        env:
+          CI: true
 
       - name: Upload build output
         uses: actions/upload-artifact@v4
